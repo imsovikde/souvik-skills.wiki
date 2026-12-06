@@ -4,7 +4,7 @@ Souvik Skills needs no `.env` files, API tokens, or external databases for local
 
 ## What configuration files and environment variables exist?
 
-The only installer runtime environment variable is `CODEX_HOME`, documented alongside CLI flags in [CLI and Cross-Agent Install Reference](CLI-and-Cross-Agent-Install-Reference). As noted in [`.env.example`](https://github.com/imsovikde/souvik-skills/blob/main/.env.example), optional hosting CLIs (`vercel` and `wrangler`) rely on interactive `login` credentials outside the repository.
+The only installer runtime environment variable is `CODEX_HOME`, documented alongside CLI flags in [CLI and Cross-Agent Install Reference](CLI-and-Cross-Agent-Install-Reference.md). As noted in [`.env.example`](https://github.com/imsovikde/souvik-skills/blob/main/.env.example), optional hosting CLIs (`vercel` and `wrangler`) rely on interactive `login` credentials outside the repository.
 
 | File | Scope | Key Settings |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The only installer runtime environment variable is `CODEX_HOME`, documented alon
 | Script | Underlying Command | Purpose |
 | --- | --- | --- |
 | `npm run dev` | `next dev` | Runs the interactive marketplace locally during UI work |
-| `npm run build` | `next build` | Generates all 42 static routes, `robots.txt`, and `sitemap.xml` inside `out/` |
+| `npm run build` | `next build` | Generates all 43 static routes, `robots.txt`, and `sitemap.xml` inside `out/` |
 | `npm run validate:skills` | `node scripts/validate-skills.cjs` | Verifies skill schemas, `openai.yaml`, PII/path hygiene, and README/manifest parity |
 | `npm run skills:sync` | `node scripts/sync-skill-versions.mjs` | Computes SHA-256 skill hashes, bumps modified skills, updates lockfile & catalogs |
 | `npm run skills:check` | `node scripts/sync-skill-versions.mjs --check` | Verifies lockfile hashes and manifest version alignment cleanly |
@@ -33,7 +33,7 @@ The only installer runtime environment variable is `CODEX_HOME`, documented alon
 | `npm run audit:gh-ready` | `node skills/gh-ready/scripts/audit-gh-ready.cjs .` | Scores repository documentation, CI, security, package metadata, and AEO readiness out of 50 |
 | `npm pack --dry-run` | npm CLI pack check | Lists the exact file set included in the `@imsovikde/skills` tarball |
 
-Additional skill-specific test scripts in `package.json`: `test:versioning`, `test:delink-github`, `test:score2md`, `test:claude-md-init`, `test:skill-ship`, `test:pdf-vector-engine`, `test:local-systematic-verification-ocr`, `test:gemini-skill-packager`, `test:indian-legal-verification`, `test:readable-pdf`, `test:logocraft`, `test:exam-predictor`, `test:cbse-exam-predictor`, `test:financial-rti-filer`, `test:cic-second-appeal`, `test:rti-filer`, `test:rti-second-appeal`, `test:gh-max`, `test:pr-pilot`, plus structural audits `audit:motioncraft`, `audit:presscraft`, `audit:ars`, `audit:wpcraft`, `audit:apex-bug-hunter`, and `audit:merge-gate`.
+Additional skill-specific test scripts in `package.json`: `test:versioning`, `test:delink-github`, `test:score2md`, `test:claude-md-init`, `test:skill-ship`, `test:pdf-vector-engine`, `test:local-systematic-verification-ocr`, `test:gemini-skill-packager`, `test:indian-legal-verification`, `test:readable-pdf`, `test:logocraft`, `test:exam-predictor`, `test:cbse-exam-predictor`, `test:financial-rti-filer`, `test:cic-second-appeal`, `test:rti-filer`, `test:rti-second-appeal`, `test:gh-max`, `test:pr-pilot`, `test:my-ralph-loop`, plus structural audits `audit:motioncraft`, `audit:presscraft`, `audit:ars`, `audit:wpcraft`, `audit:apex-bug-hunter`, and `audit:merge-gate`.
 
 ## How are GitHub Actions workflows structured?
 
